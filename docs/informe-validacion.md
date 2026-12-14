@@ -2,10 +2,12 @@
 
 Actividad 3.5 · Despliegue y aplicación en campo (OE3)
 
-Versión 2 · 21 de noviembre de 2026 (la versión 1 es del 19 de octubre).
-La versión 2 vuelve a validar el sistema después de que el rediseño de la
-plataforma pasó a producción, el 22 de octubre de 2026. Lo nuevo está en la
-sección 8; las secciones 2 a 7 conservan lo medido en octubre.
+Versión 3 · 13 de diciembre de 2026 (la versión 1 es del 19 de octubre y la 2
+del 21 de noviembre). La versión 3 corrige y vuelve a medir el peso de las
+páginas (V3), que la versión 2 dejó sin aprobar: sección 9. La versión 2
+volvió a validar el sistema después de que el rediseño de la plataforma pasó a
+producción, el 22 de octubre de 2026 (sección 8); las secciones 2 a 7
+conservan lo medido en octubre.
 
 **La plataforma está desplegada.** Es pública, alcanzable desde cualquier
 teléfono y respaldada por un servicio de predicción en funcionamiento. Este
@@ -29,7 +31,7 @@ Se distingue a propósito de
 |---|---|---|---|
 | V1 | El sistema está en pie y es alcanzable desde fuera | la web y el servicio responden, y el servicio declara su estado | aprobado |
 | V2 | La cadena completa produce un resultado | una consulta del productor llega al modelo y vuelve con números y con el estado del modelo | aprobado |
-| V3 | El peso y la velocidad sirven en campo | una página por debajo de 500 KB y primer byte por debajo de 1 s | primer byte aprobado; peso no aprobado tras el rediseño (sección 8.3) |
+| V3 | El peso y la velocidad sirven en campo | una página por debajo de 500 KB y primer byte por debajo de 1 s | aprobado el 13 de diciembre: las seis páginas entre 421 y 479 KB (sección 9) |
 | V4 | Funciona en los teléfonos que hay, no en los que debería haber | carga en navegadores anteriores a 2023 | aprobado |
 | V5 | Ninguna falla externa deja al productor sin respuesta | cada servicio externo tiene un camino de reemplazo comprobado | aprobado |
 | V6 | Ningún número provisional puede pasar por definitivo | con el modelo en datos simulados, el sistema no sugiere dieta | aprobado |
@@ -289,3 +291,53 @@ las tres pasadas.
 | V7 | protocolo definido (sección 5); todavía no se han hecho sesiones con productores |
 | V8 | procedimiento listo; sin análisis bromatológicos, el modelo sigue con datos simulados |
 
+## 9. Peso de las páginas (V3), diciembre: aprobado
+
+13 de diciembre de 2026, medido contra producción (https://www.grillosia.com).
+
+La versión 2 dejó el peso sin aprobar: con el rediseño, todas las páginas
+pasaron de 500 KB y lo que sobraba ya no eran imágenes sino código y
+tipografías. Se corrigió en el código de la plataforma, sin cambiar lo que el
+productor ve:
+
+| Cambio | Qué se deja de descargar |
+|---|---|
+| Los componentes de Radix se importan uno por uno, no desde el paquete que los reúne todos | los menús, avisos y pestañas que la plataforma no usa: unos 45 KB por página |
+| Las tipografías de titulares y rótulos ya no se precargan | los grosores que la página no usa |
+| El panel del asistente y el menú de la cuenta se descargan al abrirlos | la conversación, la voz y el menú desplegable, en cada página donde nadie los abre |
+| El logo se reescribió con el mismo trazo en coordenadas relativas | 10 KB por página (24 a 14 KB); al dibujarlo cambia 1 píxel de 247 808 |
+| Las fotos de "Busque sus grillos" se piden al ancho que ocupan en el celular, y la acuarela de la excavación en calidad 60 | la mitad del peso de las imágenes de esa página |
+| El logo de la cabecera ya no descarga la portada por adelantado | unos 8 KB en cada página distinta de la portada |
+
+Medido igual que en noviembre: teléfono de 390 px de ancho, todo lo que la
+página descarga al abrirse. Tres pasadas, con el mismo resultado:
+
+| Página | Antes del cambio | Después del cambio | Primer byte |
+|---|---|---|---|
+| Portada | 576 KB | 478 KB | 0,33 s |
+| Arme su caja | 584 KB | 479 KB | 0,42 s |
+| Conozca sus grillos | 594 KB | 421 KB | 0,36 s |
+| Busque sus grillos | 714 KB | 440 KB | 0,33 s |
+| Consulta | 560 KB | 447 KB | 0,32 s |
+| Asistente | 509 KB | 427 KB | 0,31 s |
+
+**V3 queda aprobado:** todas las páginas por debajo de 500 KB y el primer
+byte por debajo del segundo. Antes de publicar se comprobó que las ocho rutas
+principales responden, que el asistente se abre y responde igual que antes y
+que no aparecen errores en la consola. La medición se repite con
+`scripts/medir_peso_paginas.js`.
+
+### 9.1 Estado de los ocho criterios al 13 de diciembre de 2026
+
+| # | Estado |
+|---|---|
+| V1, V2 | aprobados (sección 8.2) |
+| V3 | aprobado (esta sección) |
+| V4 | aprobado (sección 8.4) |
+| V5 | aprobado |
+| V6 | aprobado (sección 8.5) |
+| V7 | protocolo definido (sección 5); la evaluación con productores requiere la salida a campo, que no se realizó en este periodo |
+| V8 | procedimiento listo; sin análisis bromatológicos, el modelo sigue con datos simulados |
+
+Seis de los ocho criterios están aprobados sobre el sistema en producción. Los
+dos que faltan dependen del trabajo de campo y del laboratorio, no del código.
