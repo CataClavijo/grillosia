@@ -29,6 +29,9 @@ const condensada = Barlow_Condensed({
   subsets: ["latin"],
   weight: ["500", "600", "700"],
   display: "swap",
+  // Sin precarga: el navegador baja solo los grosores que la pagina usa de
+  // verdad, en vez de los tres siempre. Ahorra datos moviles.
+  preload: false,
 });
 
 const mono = IBM_Plex_Mono({
@@ -36,6 +39,7 @@ const mono = IBM_Plex_Mono({
   subsets: ["latin"],
   weight: ["400", "500"],
   display: "swap",
+  preload: false,
 });
 
 const jakarta = Plus_Jakarta_Sans({

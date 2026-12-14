@@ -44,7 +44,11 @@ export function DondeEncontrarlos({ children }: { children?: React.ReactNode }) 
                   src={f.src}
                   alt={f.alt}
                   fill
-                  sizes="(max-width: 640px) 100vw, 33vw"
+                  // Ancho real en el celular: la primera ocupa el ancho de la
+                  // columna (unos 90vw, por el margen) y las otras dos la mitad
+                  // menos el espacio entre ellas (unos 45vw). Pedirlas a ese
+                  // tamano y no a todo el ancho ahorra datos sin perder nitidez.
+                  sizes={i === 0 ? "(max-width: 640px) 90vw, 33vw" : "(max-width: 640px) 45vw, 33vw"}
                   quality={60}
                   className="object-cover"
                 />
@@ -77,6 +81,9 @@ export function DondeEncontrarlos({ children }: { children?: React.ReactNode }) 
               width={1200}
               height={551}
               sizes="(max-width: 1024px) 90vw, 600px"
+              // Calidad 60, como las fotos de campo: era lo mas pesado de la
+              // pagina y la diferencia no se ve en el telefono.
+              quality={60}
               className="lamina h-auto w-full"
             />
             <div aria-hidden className="absolute top-[40%] left-0 flex h-[20%] items-center gap-2">
