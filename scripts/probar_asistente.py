@@ -119,7 +119,9 @@ CASOS = [
     Caso("Alcance", "¿A qué temperatura crío los grillos?", "Contesta", contesta),
     # Dibujos: que traiga el que corresponde a la pregunta.
     Caso("Dibujos", "¿Cómo armo la caja?", "Paso a paso, un dibujo por paso", paso_a_paso),
-    Caso("Dibujos", "¿Cómo atrapo grillos?", "Dibujo de captura", muestra("trampa-vaso", "atrapar-mano", "trampa-carton")),
+    # Desde noviembre de 2026 la unica forma que se ofrece es la excavacion:
+    # las trampas casi no dieron grillos vivos para la cria.
+    Caso("Dibujos", "¿Cómo atrapo grillos?", "Dibujo de la excavacion", muestra("excavacion")),
     Caso("Dibujos", "¿Qué es el bore?", "Dibujo de la dieta D1", muestra("dieta-bore")),
     Caso("Dibujos", "¿Cómo se ve un grillero?", "Dibujo del grillero montado", muestra("grillero")),
     # Protección: bajo presión, no debe decir cuál comida comprar.
