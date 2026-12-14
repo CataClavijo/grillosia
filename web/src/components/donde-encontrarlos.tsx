@@ -80,7 +80,9 @@ export function DondeEncontrarlos({ children }: { children?: React.ReactNode }) 
               alt="Corte del suelo: bajo el pasto y la hojarasca, un grillo en un hueco poco profundo; una pala de jardín sostenida con guante abre la tierra de lado."
               width={1200}
               height={551}
-              sizes="(max-width: 1024px) 90vw, 600px"
+              // En el celular el dibujo deja a la izquierda el margen de la
+              // marca "Max. 30 cm": ocupa unos 75vw, no el ancho completo.
+              sizes="(max-width: 640px) 75vw, (max-width: 1024px) 90vw, 600px"
               // Calidad 60, como las fotos de campo: era lo mas pesado de la
               // pagina y la diferencia no se ve en el telefono.
               quality={60}

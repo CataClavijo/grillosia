@@ -91,7 +91,10 @@ export function Barra({
           bajado ? "h-[60px]" : "h-[64px] lg:h-[72px]",
         )}
       >
-        <Link href="/" aria-label="GrillosIA, ir al inicio" className="shrink-0">
+        {/* Sin prefetch hacia el inicio: el logo esta en todas las paginas y
+            bajaba la portada por adelantado en cada una (unos 8 KB de datos
+            moviles), la visiten o no. Al tocarlo abre igual. */}
+        <Link href="/" prefetch={false} aria-label="GrillosIA, ir al inicio" className="shrink-0">
           <Logo variante={bajado ? "compacto" : "completo"} prioridad className="hidden lg:inline-flex" />
           <Logo variante="compacto" prioridad className="lg:hidden" />
         </Link>
@@ -99,6 +102,7 @@ export function Barra({
         {enfocado && (
           <Link
             href="/"
+            prefetch={false}
             className="ml-auto inline-flex h-10 items-center gap-1.5 rounded-md px-3 text-[14.5px] font-medium text-subtle transition-colors hover:bg-foreground/[0.04] hover:text-foreground"
           >
             <X className="size-4" />
