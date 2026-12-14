@@ -24,17 +24,16 @@ import { identificar, permitirPregunta } from "@/lib/rate-limit";
  *
  * Es un proyecto de Minciencias con la Universidad de los Llanos y lo hacen
  * dos investigadoras; la voz que lo representa acompana esa decision, no es
- * un valor que quedo por defecto. `21m00Tcm4TlvDq8ikWAM` es Rachel, una de
- * las voces de catalogo de ElevenLabs.
+ * un valor que quedo por defecto. Si algun dia se cambia, tiene que seguir
+ * siendo de mujer.
  *
- * Se lee con `eleven_multilingual_v2`, que es lo que le permite hablar
- * espanol. Si algun dia se cambia, tiene que seguir siendo de mujer.
- *
- * La eligio Daniel en la biblioteca de ElevenLabs. Se comprobo que responde
- * con audio antes de dejarla puesta: un identificador que no existe devuelve
- * 400 y la aplicacion cae a la voz del navegador sin decir por que.
+ * `pFZP5JQG7iQjIQuC4Bku` es Lily, del catalogo de ElevenLabs. La escogio
+ * Catalina en diciembre de 2026 entre seis voces que oyo diciendo la misma
+ * frase: la anterior no le gusto, le sonaba poco natural. Se comprobo que
+ * responde con audio antes de dejarla puesta: un identificador que no existe
+ * devuelve 400 y la aplicacion cae a la voz del navegador sin decir por que.
  */
-const VOZ = process.env.ELEVENLABS_VOICE_ID ?? "k7v2xzj8pZoayBVu9pvq";
+const VOZ = process.env.ELEVENLABS_VOICE_ID ?? "pFZP5JQG7iQjIQuC4Bku";
 
 /**
  * Modelo de sintesis. `turbo_v2_5` y no `multilingual_v2`.
