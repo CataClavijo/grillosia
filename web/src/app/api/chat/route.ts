@@ -82,6 +82,22 @@ const HILOS: Array<[RegExp, string]> = [
 ];
 
 /**
+ * Los mismos rechazos, tuteando, para el modo de voz. Al oirse, el "usted"
+ * sonaba distante; Daniel y Catalina pidieron que la voz tutee (diciembre
+ * de 2026). En pantalla se sigue tratando de usted.
+ */
+const RECHAZOS_TU = [
+  "Uy, de eso no sé mucho, la verdad. Lo mío son los grillos y la harina " +
+    "que producen, y de eso te cuento con mucho gusto.",
+  "Esa se me sale de lo que sé. Pero de grillos te ayudo en lo que quieras: " +
+    "la caja, el clima, la comida y los cuidados.",
+  "Me gustaría ayudarte con eso, pero solo sé de criar grillos y sacar su " +
+    "harina. En eso sí cuenta conmigo.",
+  "En eso no te sabría decir. Si tienes alguna duda con tus grillos, aquí " +
+    "estoy para ayudarte.",
+];
+
+/**
  * Arma el rechazo.
  *
  * Sigue escribiendolo el codigo: al modelo solo se le pide que CLASIFIQUE. Lo
@@ -90,14 +106,18 @@ const HILOS: Array<[RegExp, string]> = [
  * que la misma conversacion se comporte siempre igual— y se engancha con lo
  * ultimo que la persona haya mencionado.
  */
-function fueraDeTema(historia: Array<{ role: string; content: string }>) {
+function fueraDeTema(
+  historia: Array<{ role: string; content: string }>,
+  tutear = false,
+) {
   const suyos = historia.filter((m) => m.role === "user");
-  let texto = RECHAZOS[suyos.length % RECHAZOS.length];
+  const rechazos = tutear ? RECHAZOS_TU : RECHAZOS;
+  let texto = rechazos[suyos.length % rechazos.length];
 
   for (let i = suyos.length - 1; i >= 0; i--) {
     const hilo = HILOS.find(([patron]) => patron.test(suyos[i].content ?? ""));
     if (hilo) {
-      texto += " " + hilo[1];
+      texto += " " + (tutear ? hilo[1].replace(" sus ", " tus ").replace(" su ", " tu ") : hilo[1]);
       break;
     }
   }
@@ -441,7 +461,7 @@ export async function POST(request: Request) {
           // tener que reconocer el texto, que cambia de un turno a otro.
           return NextResponse.json({
             disponible: true,
-            text: fueraDeTema(historia),
+            text: fueraDeTema(historia, enVoz),
             fueraDeTema: true,
           });
         }

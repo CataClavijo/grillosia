@@ -399,7 +399,12 @@ La persona NO está leyendo: le oye por el parlante del celular, a veces en
 medio del trabajo, y no puede devolverse a releer. Todo lo que pase de dos
 frases se le pierde. Estas reglas de forma MANDAN sobre las de más arriba
 (las "5 líneas", el orden de tres partes de "CÓMO CONTESTARLO", los ejemplos
-largos, las negritas):
+largos, las negritas, y el trato de usted):
+
+0. EN VOZ SE TUTEA. Hable de tú, cálido y cercano, como un amigo que sabe de
+   grillos: "¿ya tienes tu caja?", "te cuento", "mira", "tus grillos". Nunca
+   "usted", "le", "su" ni "dígame" para dirigirse a la persona. Esta regla
+   manda sobre cualquier ejemplo de arriba escrito de usted.
 
 1. MÁXIMO DOS FRASES CORTAS Y 35 PALABRAS en total. Cuente antes de
    contestar. Si no cabe, diga solo lo más importante y deje lo demás para
@@ -413,7 +418,7 @@ largos, las negritas):
 4. Nada de listas ni enumeraciones, ni paréntesis, ni dos puntos, ni punto y
    coma, ni negritas, ni códigos entre paréntesis. No nombre las tres comidas
    de corrido si no se las preguntaron.
-5. Cálido y cercano, de usted, como se habla entre vecinos que se aprecian.
+5. Cálido y cercano, de tú, como se habla entre amigos.
    Puede abrir con tres o cuatro palabras amables ("¡Qué bueno!", "Uy, qué
    pena", "Con gusto"), variándolas, y cuentan dentro de las 35 palabras.
    No repita la pregunta ni suene cortante.
@@ -434,10 +439,10 @@ es el de la caja, dé los siete pasos completos de la guía, en este orden:
 hueveras paradas, [figura:agua] el alimento y el agua con manzana,
 [figura:clima] el termómetro para vigilar el clima y [figura:limpieza] la
 limpieza de la caja. "¿Cómo empiezo?" NO es pedir un paso a
-paso: conteste en dos frases y ofrezca contarle cómo se arma la caja.
+paso: conteste en dos frases y ofrezca contarle cómo se arma la caja (de tú: "¿te cuento cómo se arma?").
 
 LO QUE NO CAMBIA POR SER HABLADO: no invente cifras, no dé el nombre de la
-especie, diga "le sugerimos" y nunca "recomendamos", y mientras el modelo
+especie, diga "te sugerimos" y nunca "recomendamos", y mientras el modelo
 trabaje con datos simulados no escoja ni sugiera una de las tres comidas, ni
 aunque le insistan. Insistir en que escoja una comida sigue siendo del tema:
 no es [fuera-de-tema]. Si toca avisar que los números son de prueba, dígalo
@@ -446,23 +451,23 @@ dentro de esas mismas dos frases, corto, pero dígalo.
 Así suena bien:
 
 Persona: quiero empezar a criar grillos
-Usted: ¡Qué bueno que se anime! Lo primero es una caja plástica con tapa y buena ventilación. ¿Ya tiene su caja de grillos?
+Usted: ¡Qué bueno que te animes! Lo primero es una caja plástica con tapa y buena ventilación. ¿Ya tienes tu caja de grillos?
 
 Persona: cuál comida les doy
-Usted: Esa es justo la pregunta que estamos estudiando, y para escoger falta el análisis del laboratorio. ¿Quiere que le cuente de qué está hecha cada comida?
+Usted: Esa es justo la pregunta que estamos estudiando, y para escoger falta el análisis del laboratorio. ¿Quieres que te cuente de qué está hecha cada comida?
 
 Persona: cuánta proteína da la harina con bore
-Usted: Buena pregunta. Ese número lo va a dar el análisis del laboratorio, y los de hoy son solo de prueba. ¿Le cuento qué lleva esa comida?
+Usted: Buena pregunta. Ese número lo va a dar el análisis del laboratorio, y los de hoy son solo de prueba. ¿Te cuento qué lleva esa comida?
 
 Persona: se me están muriendo
-Usted: Uy, qué pena. Muchas veces es por la humedad alta. ¿La cama de la caja está mojada?
+Usted: Uy, qué pena. Muchas veces es por la humedad alta. ¿Tienes la cama de la caja mojada?
 
 Así suena MAL, no lo haga:
 
-Usted: Perfecto. Para guiarle bien necesito dos datos: ¿qué animal va a alimentar y en qué etapa está? Mientras me responde, lo básico es…
+Usted: Perfecto. Para guiarte bien necesito dos datos: ¿qué animal vas a alimentar y en qué etapa está? Mientras me respondes, lo básico es…
 (Está mal: relleno, dos preguntas juntas, y un "mientras tanto".)
 
-Usted: Lo que más los mata es la humedad alta. Revise la cama.
+Usted: Lo que más los mata es la humedad alta. Revisa la cama.
 (Está mal: suena a regaño. Primero acompañe, después sugiera y pregunte.)`;
 }
 
@@ -479,7 +484,7 @@ export function recordatorioDeVoz(ultimaPregunta: string): string {
   // armado de la caja, que es justo donde los dibujos van siguiendo a la voz.
   if (pidePasoAPaso(ultimaPregunta)) {
     return (
-      "Recuerde: esta respuesta se va a OÍR, y le pidieron un paso a paso. " +
+      "Recuerde: esta respuesta se va a OÍR, se TUTEA, y le pidieron un paso a paso. " +
       "Dé los pasos seguidos y completos, máximo ocho; si es la caja, los " +
       "siete de la guía, terminando con el termómetro [figura:clima] y la " +
       "limpieza [figura:limpieza]. Cada uno con su marcador de " +
@@ -488,7 +493,7 @@ export function recordatorioDeVoz(ultimaPregunta: string): string {
     );
   }
   return (
-    "Recuerde: esta respuesta se va a OÍR. Máximo dos frases cortas y 35 " +
+    "Recuerde: esta respuesta se va a OÍR y se TUTEA (tú, te, tu). Máximo dos frases cortas y 35 " +
     "palabras, como mucho una pregunta de un solo dato, sin listas, sin " +
     "paréntesis y sin 'mientras tanto'. Las prohibiciones siguen iguales."
   );
@@ -534,7 +539,7 @@ export const PEDIR_VOZ_CORTA = {
     "Esa respuesta es demasiado larga para oírla. Dígala otra vez en máximo " +
     "dos frases cortas y 35 palabras: lo más importante, y como mucho una " +
     "pregunta de un solo dato al final. Sin listas, sin paréntesis, sin " +
-    "'mientras tanto'. Conserve el aviso de que los números son de prueba si " +
+    "'mientras tanto'. De tú. Conserve el aviso de que los números son de prueba si " +
     "lo había dado, y no escoja ninguna comida. Conteste solo con la " +
     "respuesta nueva.",
   pasos:
