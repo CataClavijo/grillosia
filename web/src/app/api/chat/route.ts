@@ -47,19 +47,24 @@ const MAX_LARGO_ASISTENTE = 4000;
  * alcance. Es el mismo metodo que se uso con las cifras y con el orden de
  * las comidas: darle al modelo el trabajo mas pequeno posible.
  *
+ * Tono amable a proposito (pedido de Catalina, diciembre de 2026): las
+ * versiones anteriores ("Ahi no le sirvo", "De eso no le puedo hablar")
+ * sonaban a regano. Se dice que no, pero ofreciendo enseguida lo que si.
+ *
  * Hizo falta porque estaba resolviendo integrales. Un asistente de un
  * proyecto de Minciencias haciendo tareas de calculo no solo desentona:
  * gasta plata y deja mal al proyecto.
  */
 const RECHAZOS = [
-  "Yo solo sé de la cría de grillos y de la harina que producen. De eso " +
-    "pregúnteme lo que quiera.",
-  "Eso se me sale de lo mío. Le ayudo con los grillos: las cajas, el clima, " +
-    "la comida y los cuidados.",
-  "De eso no le puedo hablar. Lo que sé es criar grillos y sacar la harina " +
-    "que dan.",
-  "Ahí no le sirvo. Pregúnteme por sus grillos y con gusto le ayudo.",
-];
+  "Uy, de eso no sé mucho, la verdad. Lo mío son los grillos y la harina " +
+    "que producen, y de eso le cuento con mucho gusto.",
+  "Esa se me sale de lo que sé. Pero de grillos le ayudo en lo que quiera: " +
+    "la caja, el clima, la comida y los cuidados.",
+  "Me gustaría ayudarle con eso, pero solo sé de criar grillos y sacar su " +
+    "harina. En eso sí cuente conmigo.",
+  "En eso no le sabría decir. Si tiene alguna duda con sus grillos, aquí " +
+    "estoy para ayudarle.",
+]
 
 /**
  * Por donde venia la conversacion, para no cortarla en seco.
